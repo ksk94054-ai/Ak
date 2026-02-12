@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Antima ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:black;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* center box */
+.container{
+  display:none;
+  animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* typing text */
+.typing{
+  font-size:28px;
+  border-right:3px solid pink;
+  white-space:nowrap;
+  overflow:hidden;
+  width:0;
+  animation:typing 3s steps(30,end) forwards, blink .7s infinite;
+}
+
+@keyframes typing{ to{width:100%;} }
+@keyframes blink{ 50%{border-color:transparent;} }
+
+/* glowing emoji */
+.big-heart{
+  font-size:80px;
+  animation:zoomGlow 2s ease infinite alternate;
+}
+
+@keyframes zoomGlow{
+  from{transform:scale(1); filter:drop-shadow(0 0 5px pink);}
+  to{transform:scale(1.3); filter:drop-shadow(0 0 25px red);}
+}
+
+/* buttons */
+button{
+  padding:14px 26px;
+  margin:15px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+.yes{background:#ff4d88;color:white;}
+.no{background:#555;color:white;}
+
+/* confetti fall */
+@keyframes fall{
+  to{
+    transform:translateY(100vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- STEP 1 -->
+<div class="container" id="step1">
+  <div class="typing">Hey Antima… ❤️</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="container" id="step2">
+  <div class="big-heart">❤️</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="container" id="step3">
+  <h1>Antima… do you love me? 🥺</h1>
+  <button class="yes" onclick="yesClick()">Yes 💕</button>
+  <button class="no" onclick="moveNo()">No 🙈</button>
+</div>
+
+<!-- FINAL -->
+<div class="container" id="final">
+  <h1>Antima ❤️</h1>
+  <h2>You are my whole world 🌍</h2>
+  <p>I promise to love you forever 🥰</p>
+</div>
+
+<script>
+const music=document.getElementById("music");
+
+/* sequence animation */
+setTimeout(()=>show("step1"),500);
+setTimeout(()=>show("step2"),4000);
+setTimeout(()=>{show("step3"); music.play();},7000);
+
+function show(id){
+  document.querySelectorAll(".container").forEach(c=>c.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+/* YES click */
+function yesClick(){
+  show("final");
+
+  // confetti
+  for(let i=0;i<100;i++){
+    const c=document.createElement("div");
+    c.innerHTML="🎉";
+    c.style.position="fixed";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-20px";
+    c.style.fontSize="24px";
+    c.style.animation="fall 2s linear forwards";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+/* NO button bhagega */
+function moveNo(){
+  const btn=document.querySelector(".no");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"vw";
+  btn.style.top=Math.random()*80+"vh";
+}
+</script>
+
+</body>
+</html>
